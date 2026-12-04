@@ -1,11 +1,11 @@
 cask "paw" do
   arch arm: "arm64", intel: "amd64"
 
-  version "0.35.0"
-  sha256 arm:          "49fa97e10bb9682d0c35703604cb4a85a0e1fa83a52745caac7e68c7573b5fe8",
-         intel:        "7c3651a11b7d889ad901fde62d1cc7442be3d34a4846f7c73c46bbce34e0fea7",
-         arm64_linux:  "3b30232283a7ffa5e2408da52dc9bbd9577578480a6b21f9e97ff6057315a736",
-         x86_64_linux: "8e96fcac4e03f6a6e764ce314cf9fca47b5df6e941864d11bdb64b7913deda8c"
+  version "0.35.1"
+  sha256 arm:          "d8a540f81a71d3a015d3493a20a1c73025194f43b371a679e5db8a693c642383",
+         intel:        "35b68bb9cb54ee93061289879b60465379cc6cb8de58009e46951239ecee8aae",
+         arm64_linux:  "3b14740225f6c5d911ed74cf6a7883a037ea2dba6835777b68a0d513e148c615",
+         x86_64_linux: "43336daec50dcd00361936fc9f000f352bd3c1da7c54453e2aba56d73ace79b3"
 
   on_macos do
     url "https://github.com/lucor/paw/releases/download/v#{version}/Paw_#{version}_darwin_#{arch}.dmg"
