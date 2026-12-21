@@ -2,11 +2,11 @@ cask "lancert" do
   arch arm: "arm64", intel: "amd64"
   os macos: "darwin", linux: "linux"
 
-  version "0.6.0"
-  sha256 arm:          "18582720bdacb8b3240a6fa5ced3a848c6ed95b49722e8b7a335ea5932aaf7ca",
-         intel:        "f75c6a1133dbc2cb5e8d1618e921e50f5637374e1f60311274ff074051d6c7eb",
-         arm64_linux:  "83bc5f6ad99767d3b7ec29519ebf350e42cf037bb04bc75af630558034f624dd",
-         x86_64_linux: "ac5aa2bd642ebdcaa649991ca091627ded01104523c0b113e25847a272331f94"
+  version "0.7.0"
+  sha256 arm:          "651ea4852542d95af70d213f7841a9a1f13159d798145db5ebc4dc2b1ef64f50",
+         intel:        "aa237562abb4a9dcc7af0caaf9b0d4deeaa09f9e91d3301aec96738cba8b1d93",
+         arm64_linux:  "6efc3f68adf345027f1c32f2fb970e3dee07ec5be1b33f7b239434aa3beb6009",
+         x86_64_linux: "8a122f3e98eb05e5303915b89a19e20d989f4972b1a7cd6726edf903112cd5c1"
 
   on_macos do
     postflight_steps do
