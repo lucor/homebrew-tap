@@ -67,64 +67,32 @@ Recommended release conventions:
 - Publish SHA256 digests with each release or include them in a checksums file.
 - Do not mark prereleases or drafts as the latest stable release.
 
-## Automatic updates
+## Update a cask
 
-The autobump workflow checks every six hours and can also be started from the
-Actions page after publishing a release. Leave the package input empty to
-process every cask, or enter a
-single cask token such as `paw`. Each cask is processed separately, so an
-upstream error does not prevent checks for the remaining packages. Homebrew
-`livecheck` finds the latest stable version, and `brew bump` updates the
-version and architecture-specific checksums and opens a pull request. The
-workflow never commits package updates directly to `main`.
-
-The workflow discovers package names from `Casks/*.rb`; it does not keep a
-second repository list. To add a new package, add and validate its cask file.
-
-## GitHub Actions setup
-
-The autobump workflow uses the built-in `GITHUB_TOKEN`. No custom token, GitHub
-App, or repository secret is required in the tap or upstream repositories.
-Enable **Allow GitHub Actions to create and approve pull requests** under
-**Settings > Actions > General > Workflow permissions** in this repository.
-The autobump job requests `contents: write` to push its update branches and
-`pull-requests: write` to open PRs. Validation only needs `contents: read`.
-
-Validation runs when files under `Casks/` or `Formula/` change in PRs targeting
-`main` and on pushes to `main`, including direct commits and merges. It checks
-the declared cask versions, audits them, and installs them on supported
-platforms; update discovery belongs to autobump. This tap currently contains
-only casks; formula validation must be added when introducing a formula.
-A newer run on the same PR or branch cancels an older run. Review passing
-checks before merging. Changes to other files can be checked with a manual run.
-
-If GitHub does not start validation for a PR created with `GITHUB_TOKEN`,
-manually start the validation workflow and select the update branch before
-merging.
-
-Autobump runs from `main`. Auto-merge is not configured; review and merge each
-update PR normally.
-
-## Manual checks and troubleshooting
-
-Run the same package checks locally with Homebrew installed:
+After publishing a stable upstream release, confirm that all platform downloads
+are available and check for an existing update PR. Use a clean, up-to-date
+installed tap and a GitHub account with push access to this repository.
 
 ```sh
-brew tap lucor/tap
-brew livecheck --cask --tap=lucor/tap
-brew audit --cask --strict --tap=lucor/tap
-brew style Casks/*.rb
-mise run test
+brew bump-cask-pr --version=VERSION --no-fork lucor/tap/PACKAGE
 ```
 
-The named tap checks use the installed tap. CI registers its checkout directly
-as the tap, so it validates the selected revision and installs compatible casks
-on macOS and Linux, on both AMD64 and ARM64. Run `mise install` and
-`mise run check` for local workflow, shell syntax, cask style, and autobump tests.
+Replace `VERSION` with the version without the leading `v` and `PACKAGE` with
+the cask token, for example `paw`. Homebrew calculates the platform checksums
+and opens a pull request. Review the version, URLs and checksums against the
+published release. Merge manually after CI passes.
 
-To run one autobump manually, use the Actions page's **Run workflow** button
-and enter its cask token. If a package fails, inspect that package's log for
-its livecheck result, release URL, and download checksum. Confirm the upstream
-release is published (not a draft or prerelease), contains all declared platform
-artifacts, and uses the filenames declared in the cask. A failed package is
-reported while the workflow continues with the others.
+## Validation
+
+Pull requests targeting `main` and pushes to `main` trigger validation when
+casks, tests, workflows or `mise.toml` change. You can also run **Validate
+casks** manually from the Actions page.
+
+CI checks style and runs the platform loader tests once. It audits and installs
+each supported cask on macOS and Linux, on both AMD64 and ARM64. Homebrew’s
+platform metadata determines which casks to install.
+
+Run `mise install` and `mise run check` to lint the workflow, check cask style
+and run the platform tests in this checkout. To inspect the installed tap,
+use `brew livecheck --cask --tap=lucor/tap` and
+`brew audit --cask --strict --tap=lucor/tap`.

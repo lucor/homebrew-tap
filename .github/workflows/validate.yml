@@ -7,12 +7,18 @@ on:
     paths:
       - "Casks/**"
       - "Formula/**"
+      - "tests/**"
+      - ".github/workflows/**"
+      - "mise.toml"
   push:
     branches:
       - main
     paths:
       - "Casks/**"
       - "Formula/**"
+      - "tests/**"
+      - ".github/workflows/**"
+      - "mise.toml"
   workflow_dispatch:
 
 concurrency:
@@ -46,31 +52,22 @@ jobs:
             arch: ARM64
             tag: arm64_linux
     runs-on: ${{ matrix.runner }}
-    env:
-      HOMEBREW_GITHUB_API_TOKEN: ${{ github.token }}
-      CASK_PLATFORM: ${{ matrix.tag }}
     steps:
       - name: Set up Homebrew and check out the tap
         uses: Homebrew/actions/setup-homebrew@3cdb78d0f62ad29dd32de765782654f4eedea607 # 2026.08.31.1
         with:
           stable: true
 
-      - name: Check Ruby and YAML syntax
+      - name: Check cask style and platform selection
+        if: strategy.job-index == 0
         run: |
-          for cask_file in Casks/*.rb; do
-            ruby -c "$cask_file"
-          done
-          ruby -e 'require "yaml"; ARGV.each { |path| YAML.parse_file(path) }' .github/workflows/*.yml
-
-      - name: Test autobump and cask platform selection
-        run: |
-          bash tests/autobump.sh
+          brew style Casks/*.rb
           brew ruby tests/platforms.rb
 
-      - name: Check cask style
-        run: brew style Casks/*.rb
-
       - name: Audit and install casks
+        env:
+          HOMEBREW_GITHUB_API_TOKEN: ${{ github.token }}
+          CASK_PLATFORM: ${{ matrix.tag }}
         run: |
           for cask_file in Casks/*.rb; do
             package="${cask_file##*/}"
